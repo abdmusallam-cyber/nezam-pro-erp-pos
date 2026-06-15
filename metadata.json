@@ -1,0 +1,6 @@
+{
+  "name": "NEZAM Pro ERP & POS",
+  "description": "نظام متكامل لإدارة المبيعات، المشتريات، المخازن، الحسابات العامة بالإضافة إلى نظام نقاط البيع الذكي بامتيازات دخول مخصصة للمسؤولين والكاشيرات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

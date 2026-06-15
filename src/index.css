@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-sidebar: #1a2744;
+  --color-sidebar-dark: #0f1923;
+  --font-sans: "Inter", "Cairo", sans-serif;
+  --font-arabic: "Cairo", sans-serif;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900;
+  font-family: var(--font-sans);
+}
+
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+@media print {
+  /* Hiding UI details that shouldn't appear in PDF reports */
+  .print\:hidden,
+  aside,
+  header,
+  footer,
+  button,
+  input,
+  select,
+  textarea,
+  .no-print,
+  .tabs,
+  .pagination,
+  .bread-crumb,
+  .search-bar,
+  .filters-container {
+    display: none !important;
+  }
+
+  /* Expand layout to maximum printable region */
+  body, 
+  html, 
+  #root, 
+  .flex,
+  main {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+
+  main {
+    padding: 1.5cm !important;
+  }
+
+  /* Style headings beautifully on prints */
+  h1 {
+    font-size: 24pt !important;
+    text-align: center !important;
+    margin-bottom: 20pt !important;
+    color: #1a2744 !important;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10pt;
+  }
+
+  /* Table premium layout for reports */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 15pt !important;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+    background-color: #f1f5f9 !important;
+  }
+
+  th, td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 8pt 12pt !important;
+    text-align: inherit !important;
+    font-size: 10pt !important;
+    color: #0f172a !important;
+  }
+
+  th {
+    font-weight: bold !important;
+    background-color: #f8fafc !important;
+  }
+
+  /* Avoid splitting critical components */
+  .card, .kpi-card, .chart-container {
+    page-break-inside: avoid !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+    margin-bottom: 15pt !important;
+  }
+
+  /* Force display numbers in original contrast */
+  .text-blue-600, .text-emerald-600, .text-amber-700 {
+    color: #0f172a !important;
+    font-weight: bold !important;
+  }
+}
+
+/* ==========================================================================
+   Global Typography Enhancement & Readability Scale
+   Enlarges small font utility classes globally for a consistent premium feel
+   ========================================================================== */
+
+/* Upgrading tiny sizes */
+.text-\[8px\]   { font-size: 11px !important; }
+.text-\[9px\]   { font-size: 12px !important; }
+.text-\[10px\]  { font-size: 13px !important; }
+.text-\[11px\]  { font-size: 14px !important; }
+.text-xs        { font-size: 14px !important; }
+.text-sm        { font-size: 15px !important; }
+
+/* Adjusting base and medium body sizes */
+.text-base      { font-size: 16px !important; }
+
+/* Keep headings proportionate and clear */
+.text-lg        { font-size: 1.15rem !important; } /* ~18.4px */
+.text-xl        { font-size: 1.35rem !important; } /* ~21.6px */
+.text-2xl       { font-size: 1.65rem !important; } /* ~26.4px */
+
+/* Form controls font-size standardizations */
+input, select, textarea, button {
+  font-size: 14px !important;
+}
+
+/* Base body font size */
+body {
+  font-size: 15px;
+}
+
